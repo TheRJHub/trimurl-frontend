@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap');
+
+:root {
+  --primary-amber: #f59e0b;
+  --primary-teal: #2dd4bf;
+  --bg-black: #000000;
+  --bg-card: rgba(23, 23, 23, 0.6);
+  --text-white: #ffffff;
+  --text-gray: #9ca3af;
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --asymmetric-radius: 4px 48px 4px 48px; /* The Chaicode signature rounding */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background-color: var(--bg-black);
+  color: var(--text-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrapper {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Background Glows */
+.glow-amber {
+  position: absolute;
+  top: 10%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(80px);
+  z-index: -1;
+}
+
+.glow-teal {
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(80px);
+  z-index: -1;
+}
+
+/* Navigation */
+header {
+  height: 80px;
+  padding: 0 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-glass);
+  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  color: var(--primary-amber);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-gray);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--text-white);
+}
+
+/* Hero Section */
+.hero {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 120px 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.hero-h1 {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  letter-spacing: -2px;
+}
+
+.hero-h1 span {
+  color: var(--primary-amber);
+}
+
+.hero-p {
+  font-size: 1.25rem;
+  color: var(--text-gray);
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+/* Chaicode Cards & Buttons */
+.asymmetric-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--asymmetric-radius);
+  padding: 3rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  transition: var(--transition);
+}
+
+.asymmetric-card:hover {
+  border-color: rgba(245, 158, 11, 0.3);
+  transform: translateY(-5px);
+}
+
+.btn-chaicode {
+  background: var(--primary-amber);
+  color: var(--bg-black);
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-radius: 4px 20px 4px 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-chaicode:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(245, 158, 11, 0.4);
+}
+
+/* Features Grid */
+.features {
+  padding: 100px 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.feature-box {
+  padding: 3rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--asymmetric-radius);
+  transition: var(--transition);
+}
+
+.feature-box:hover {
+  border-color: var(--primary-teal);
+  background: rgba(45, 212, 191, 0.03);
+}
+
+.feature-box h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+  color: var(--primary-teal);
+}
+
+.feature-box p {
+  color: var(--text-gray);
+  line-height: 1.6;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 80px 2rem;
+  }
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
