@@ -4,10 +4,7 @@
 
 Backend: [trimurl-backend](https://github.com/TheRJHub/trimurl-backend)
 
-## Screenshot
-
 <!-- Add a screenshot of the landing page here, e.g. docs/screenshot.png -->
-_Screenshot coming soon._
 
 ## Features
 
